@@ -1,0 +1,19 @@
+# Easiest: copy the agent/ folder over, write .env in it, run `sudo bash install.sh`.
+# By hand: put DGX_SERVER and DGX_AGENT_TOKEN in /etc/dgx-agent.env (chmod 600),
+# copy metrics.mjs and dgx-agent.mjs to /opt/dgx-agent, copy this file to
+# /etc/systemd/system/, then `sudo systemctl enable --now dgx-agent`.
+# Set ExecStart to the full path of node (`which node`) if it isn't /usr/bin/node.
+[Unit]
+Description=DGX monitor agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/dgx-agent.env
+ExecStart=/usr/bin/node /opt/dgx-agent/dgx-agent.mjs
+Restart=always
+RestartSec=10
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

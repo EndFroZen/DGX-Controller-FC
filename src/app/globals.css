@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Design tokens shared with spark-chat */
+:root {
+  --main: #ffffff;
+  --side: #f9f9f9;
+  --ink: #0d0d0d;
+  --muted: #5d5d5d;
+  --line: #e5e5e5;
+  --hover: #ececec;
+  --bubble: #f4f4f4;
+  --accent: #76b900;
+  --danger: #d03b3b;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #008a17;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --grid: #eeeeee;
+  --track: #e8e8e8;
+  --meter: #5d5d5d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --main: #212121;
+    --side: #171717;
+    --ink: #ececec;
+    --muted: #a9a9a9;
+    --line: #383838;
+    --hover: #2f2f2f;
+    --bubble: #303030;
+    --danger: #f28b82;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good: #0aac23;
+    --grid: #2e2e2e;
+    --track: #3a3a3a;
+    --meter: #b4b4b4;
+  }
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-side: var(--side);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-bubble: var(--bubble);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-sans-th), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--main);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}

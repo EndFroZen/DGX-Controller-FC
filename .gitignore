@@ -1,0 +1,75 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- DGX monitor ----
+# SQLite database, its WAL files and backups (wherever DGX_DB_PATH points)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# agent: a node binary copied next to install.sh for machines without Node
+agent/node
+
+# keep the example settings, ignore the real ones (agent/.env too)
+!.env.example
+
+# logs (pm2 keeps its own in ~/.pm2/logs)
+*.log
+logs/
+
+# secrets / keys
+*.key
+*.crt
+*.p12
+id_*
+
+# editors, OS, local tool settings
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+.claude/settings.local.json
